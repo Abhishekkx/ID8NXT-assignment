@@ -84,6 +84,9 @@ export function cleanUsageData(input: unknown): CleanResult {
       return;
     }
     const row = raw as Record<string, unknown>;
+    // If the row is dropped later, its per-field notes are discarded and only
+    // the drop reason is reported.
+    const mark = issues.length;
 
     const date = parseDate(row.date);
     if (date.value === null) {
@@ -105,6 +108,7 @@ export function cleanUsageData(input: unknown): CleanResult {
     const rawService = typeof row.service === "string" ? row.service : "";
     const service = normalizeServiceName(rawService);
     if (!service) {
+      issues.length = mark;
       add("missing_service", "error", `Row ${rowIndex} has no service name; dropped.`, {
         rowIndex,
         date: date.value,
@@ -155,7 +159,14 @@ export function cleanUsageData(input: unknown): CleanResult {
     }
 
     if (METRICS.every((m) => record[m] === null)) {
-      add("invalid_row", "error", `${service} on ${date.value}: no usable metrics; dropped.`, ctx);
+      const fields = issues.splice(mark).filter((i) => i.field && i.field in FIELD_ALIASES);
+      const detail = fields.map((i) => `${FIELD_ALIASES[i.field as MetricField][0]} ${i.kind === "missing_value" ? "missing" : "invalid"}`);
+      add(
+        "invalid_row",
+        "error",
+        `${service} on ${date.value}: no usable metrics (${detail.join(", ")}); dropped.`,
+        ctx,
+      );
       dropped++;
       return;
     }
