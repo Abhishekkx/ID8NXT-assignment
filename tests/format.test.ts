@@ -42,6 +42,8 @@ describe("format helpers", () => {
     expect(formatChange(0)).toBe("±0%");
     expect(formatPp(0.264)).toBe("+0.26pp");
     expect(formatPp(-1.9)).toBe("−1.9pp");
+    expect(formatPp(-0.001)).toBe("±0.00pp");
+    expect(formatChange(-0.004)).toBe("±0%");
   });
 
   it("formats days and ranges", () => {

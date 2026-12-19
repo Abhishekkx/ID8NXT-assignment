@@ -1,0 +1,137 @@
+.panel {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 8px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.serviceSelect {
+  height: 32px;
+  padding: 0 28px 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.regions {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tabs {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--neutral-soft);
+  border-radius: var(--radius-sm);
+}
+
+.tab {
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+
+.canvas {
+  position: relative;
+  height: 260px;
+  min-width: 0;
+}
+
+.canvas svg {
+  display: block;
+  overflow: visible;
+}
+
+.axis {
+  font-size: 11px;
+  fill: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.shadeLabel {
+  font-size: 11px;
+  fill: var(--accent);
+}
+
+.gap {
+  font-size: 12px;
+  fill: var(--critical);
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--text-muted);
+}
+
+.tooltip {
+  position: absolute;
+  top: 8px;
+  min-width: 170px;
+  padding: 8px 10px;
+  background: var(--text);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+}
+
+.tooltip dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 12px;
+  margin: 6px 0 0;
+}
+
+.tooltip dt {
+  color: #d1d5db;
+}
+
+.tooltip dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--text-subtle);
+}

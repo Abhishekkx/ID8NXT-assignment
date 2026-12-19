@@ -44,8 +44,10 @@ export function formatChange(ratio: number | null | undefined): string {
 export function formatPp(pp: number | null | undefined): string {
   if (pp == null || !Number.isFinite(pp)) return DASH;
   const digits = Math.abs(pp) >= 1 ? 1 : 2;
-  const sign = pp > 0 ? "+" : pp < 0 ? "−" : "±";
-  return `${sign}${Math.abs(pp).toFixed(digits)}pp`;
+  const text = Math.abs(pp).toFixed(digits);
+  // Choose the sign from the rounded value, so -0.001 shows as ±0.00pp, not −0.00pp.
+  const sign = Number(text) === 0 ? "±" : pp > 0 ? "+" : "−";
+  return `${sign}${text}pp`;
 }
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

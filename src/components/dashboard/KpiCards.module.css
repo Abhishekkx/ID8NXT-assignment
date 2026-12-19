@@ -1,0 +1,64 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.alert {
+  border-color: var(--critical-border);
+  background: linear-gradient(0deg, var(--surface), var(--surface)) padding-box;
+  box-shadow: inset 3px 0 0 var(--critical), var(--shadow);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.value {
+  margin-top: 4px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.of {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-subtle);
+}
+
+.detail {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.delta {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bad {
+  color: var(--critical);
+}
+
+.good {
+  color: var(--healthy);
+}
+
+.neutral {
+  color: var(--text);
+}
