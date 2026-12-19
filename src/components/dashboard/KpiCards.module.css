@@ -1,64 +1,132 @@
-.grid {
+/* One band split by hairlines; the first figure is narrower than the rest. */
+.strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 12px;
+  grid-template-columns: minmax(200px, 0.8fr) minmax(240px, 1fr) minmax(240px, 1.2fr);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.card {
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px 20px 16px;
+  border: 0;
+  border-left: 1px solid var(--hairline);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  transition: background-color 160ms var(--ease);
 }
 
-.alert {
-  border-color: var(--critical-border);
-  background: linear-gradient(0deg, var(--surface), var(--surface)) padding-box;
-  box-shadow: inset 3px 0 0 var(--critical), var(--shadow);
+.cell:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.cell:hover:not(:disabled) {
+  background: var(--raised);
+}
+
+.cell:first-child:hover:not(:disabled) {
+  padding-left: 0;
+  box-shadow: -12px 0 0 var(--raised);
+}
+
+/* Selected figure: a short amber rule on top, like a tab on a ledger. */
+.cell[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 20px;
+  width: 32px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.cell:first-child[aria-pressed="true"]::before {
+  left: 0;
+}
+
+.cell:disabled {
+  cursor: default;
 }
 
 .label {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 13px;
+  color: var(--text-2);
 }
 
-.value {
-  margin-top: 4px;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+.figure {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.alarm .figure {
+  color: var(--bad);
 }
 
 .of {
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--text-subtle);
+  margin-left: 8px;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--text-3);
 }
 
-.detail {
-  margin-top: 4px;
+.context {
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text-2);
 }
 
 .delta {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
 .bad {
-  color: var(--critical);
+  color: var(--bad);
 }
 
 .good {
-  color: var(--healthy);
+  color: var(--good);
 }
 
-.neutral {
+.flat {
   color: var(--text);
+}
+
+.action {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-3);
+  transition: color 160ms var(--ease);
+}
+
+.cell:hover .action,
+.cell[aria-pressed="true"] .action {
+  color: var(--accent-ink);
+}
+
+@media (max-width: 800px) {
+  .strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell,
+  .cell:first-child {
+    border-left: 0;
+    border-top: 1px solid var(--hairline);
+    padding: 16px 0;
+  }
+
+  .cell:first-child {
+    border-top: 0;
+  }
+
+  .cell[aria-pressed="true"]::before {
+    left: 0;
+  }
 }

@@ -9,6 +9,8 @@ interface DataQualityPanelProps {
   issues: DataIssue[];
   stats: CleanResult["stats"];
   source: string;
+  /** Opens the service and day an issue refers to; null when there is nothing to open. */
+  onOpenIssue: ((service: string, day: string | null) => void) | null;
 }
 
 const SEVERITIES: { key: IssueSeverity; label: string; help: string }[] = [
@@ -19,8 +21,8 @@ const SEVERITIES: { key: IssueSeverity; label: string; help: string }[] = [
 
 const PAGE = 50;
 
-/** Lists everything the cleaning step changed, so no correction is hidden. */
-export function DataQualityPanel({ issues, stats, source }: DataQualityPanelProps) {
+/** Every correction the cleaning step made. Nothing is fixed silently. */
+export function DataQualityPanel({ issues, stats, source, onOpenIssue }: DataQualityPanelProps) {
   const counts = useMemo(() => {
     const c: Record<IssueSeverity, number> = { error: 0, warning: 0, info: 0 };
     for (const i of issues) c[i.severity]++;
@@ -44,23 +46,23 @@ export function DataQualityPanel({ issues, stats, source }: DataQualityPanelProp
       <summary className={styles.summary}>
         <span className={styles.title}>Data quality</span>
         <span className={`${styles.meta} num`}>
-          {stats.inputRows.toLocaleString("en-US")} rows in {source} · {stats.keptRows.toLocaleString("en-US")} used ·{" "}
+          {stats.inputRows.toLocaleString("en-US")} rows in {source}, {stats.keptRows.toLocaleString("en-US")} used,{" "}
           {stats.droppedRows.toLocaleString("en-US")} dropped
-          {counts.warning > 0 && ` · ${counts.warning} adjusted`}
+          {counts.warning > 0 && `, ${counts.warning} adjusted`}
         </span>
       </summary>
 
       <div className={styles.body}>
         {issues.length === 0 ? (
-          <p className={styles.empty}>No problems found. Every row was used as provided.</p>
+          <p className={styles.empty}>No problems found. Every row was used as provided</p>
         ) : (
           <>
-            <div className={styles.chips} role="group" aria-label="Filter by severity">
+            <div className={styles.filters} role="group" aria-label="Filter by kind">
               {SEVERITIES.map((s) => (
                 <button
                   key={s.key}
                   type="button"
-                  className={`${styles.chip} ${styles[s.key]}`}
+                  className={styles.filter}
                   aria-pressed={active.has(s.key)}
                   onClick={() => toggle(s.key)}
                   title={s.help}
@@ -74,29 +76,53 @@ export function DataQualityPanel({ issues, stats, source }: DataQualityPanelProp
               <table className={styles.table}>
                 <thead>
                   <tr>
-                    <th scope="col">Type</th>
+                    <th scope="col">Kind</th>
                     <th scope="col">Day</th>
                     <th scope="col">Service</th>
                     <th scope="col">What happened</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {visible.slice(0, limit).map((issue, i) => (
-                    <tr key={`${issue.kind}-${issue.rowIndex ?? "x"}-${issue.field ?? ""}-${issue.date ?? ""}-${i}`}>
-                      <td>
-                        <span className={`${styles.tag} ${styles[issue.severity]}`}>{issue.kind.replaceAll("_", " ")}</span>
-                      </td>
-                      <td className="num">{issue.date ? formatDay(issue.date) : "—"}</td>
-                      <td>{issue.service ?? "—"}</td>
-                      <td className={styles.message}>{issue.message}</td>
-                    </tr>
-                  ))}
+                  {visible.slice(0, limit).map((issue, i) => {
+                    const openable = Boolean(onOpenIssue && issue.service);
+                    const open = () => openable && onOpenIssue!(issue.service!, issue.date ?? null);
+                    return (
+                      <tr
+                        key={`${issue.kind}-${issue.rowIndex ?? "x"}-${issue.field ?? ""}-${issue.date ?? ""}-${i}`}
+                        className={openable ? styles.openable : undefined}
+                        onClick={open}
+                      >
+                        <td>
+                          <span className={`${styles.kind} ${styles[issue.severity]}`}>{issue.kind.replaceAll("_", " ")}</span>
+                        </td>
+                        <td className="num">{issue.date ? formatDay(issue.date) : "—"}</td>
+                        <td>
+                          {openable ? (
+                            <button
+                              type="button"
+                              className={styles.serviceLink}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                open();
+                              }}
+                              title={`Open ${issue.service}${issue.date ? ` on ${formatDay(issue.date)}` : ""}`}
+                            >
+                              {issue.service}
+                            </button>
+                          ) : (
+                            (issue.service ?? "—")
+                          )}
+                        </td>
+                        <td className={styles.message}>{issue.message}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
             {visible.length > limit && (
               <button type="button" className={styles.more} onClick={() => setLimit((l) => l + PAGE * 4)}>
-                Show more ({visible.length - limit} hidden)
+                Show {Math.min(visible.length - limit, PAGE * 4)} more of {visible.length - limit}
               </button>
             )}
           </>

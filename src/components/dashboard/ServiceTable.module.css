@@ -1,28 +1,36 @@
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+.section {
   min-width: 0;
+  border-top: 1px solid var(--text);
+  scroll-margin-top: 16px;
 }
 
-.header {
+.head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 4px 16px;
-  padding: 14px 16px 10px;
+  gap: 4px 24px;
+  padding: 12px 0 8px;
 }
 
 .title {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
 }
 
 .sub {
-  font-size: 12px;
-  color: var(--text-muted);
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .scroll {
@@ -37,33 +45,49 @@
 
 .table th,
 .table td {
-  padding: 8px 16px;
-  border-top: 1px solid var(--border);
+  height: 52px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--hairline);
   text-align: left;
   vertical-align: middle;
 }
 
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
 .table thead th {
-  padding-top: 6px;
-  padding-bottom: 6px;
-  background: var(--surface-muted);
+  height: 32px;
   font-size: 12px;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-weight: 400;
+  color: var(--text-3);
 }
 
 .table tbody tr {
   cursor: pointer;
-  transition: background 100ms ease;
+  transition: background-color 120ms var(--ease);
 }
 
 .table tbody tr:hover {
-  background: var(--surface-muted);
+  background: var(--raised);
 }
 
+/* The service in the chart: raised row with a dark rule, no blue wash. */
 .table tbody tr.focused {
-  background: var(--accent-soft);
-  box-shadow: inset 3px 0 0 var(--accent);
+  background: var(--raised);
+}
+
+.table tbody tr.focused th {
+  box-shadow: inset 2px 0 0 var(--text);
+}
+
+.table tbody tr.focused th .name {
+  padding-left: 12px;
 }
 
 .numeric {
@@ -85,51 +109,66 @@
   color: inherit;
 }
 
-.sortButton:hover {
+.sortButton:hover,
+.sorted {
   color: var(--text);
 }
 
-.sortIcon {
+.arrow {
   display: inline-block;
-  width: 8px;
-  font-size: 8px;
-}
-
-.rowButton {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: left;
+  width: 10px;
+  font-family: var(--mono);
 }
 
 .name {
-  font-weight: 600;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+}
+
+.regions {
+  display: flex;
+  gap: 8px;
+}
+
+.table tbody tr.focused .regions {
+  padding-left: 12px;
 }
 
 .region {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--text-muted);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-3);
+}
+
+.region:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .delta {
   display: block;
-  font-size: 12px;
-  color: var(--text-subtle);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-3);
 }
 
 .bad {
-  color: var(--critical);
-  font-weight: 500;
+  color: var(--bad);
 }
 
 .good {
-  color: var(--healthy);
+  color: var(--good);
 }
 
 .trendCol {
-  width: 140px;
+  width: 136px;
 }
