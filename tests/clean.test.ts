@@ -139,11 +139,11 @@ describe("cleanUsageData: numeric values", () => {
 
   it("nulls out non-numeric junk: booleans, objects, NaN, Infinity, words", () => {
     const result = cleanUsageData([
-      rawRow({ requests: true, errors: {}, p95_ms: Number.NaN, cost_usd: "n/a" }),
-      rawRow({ date: "2026-10-02", requests: Number.POSITIVE_INFINITY }),
+      rawRow({ requests: true, errors: {}, p95_ms: Number.NaN }),
+      rawRow({ date: "2026-10-02", requests: Number.POSITIVE_INFINITY, cost_usd: "n/a" }),
     ]);
-    expect(result.records[0]).toMatchObject({ requests: null, errors: null, p95Ms: null, costUsd: null });
-    expect(result.records[1]?.requests).toBeNull();
+    expect(result.records[0]).toMatchObject({ requests: null, errors: null, p95Ms: null, costUsd: 5 });
+    expect(result.records[1]).toMatchObject({ requests: null, costUsd: null, p95Ms: 100 });
     expect(result.issues.filter((i) => i.kind === "invalid_number").length).toBeGreaterThanOrEqual(5);
   });
 
