@@ -105,6 +105,8 @@ describe("filterRecords", () => {
   it("searches service and region, case-insensitively", () => {
     expect(filterRecords(records, { services: [], search: "PAY" })).toHaveLength(1);
     expect(filterRecords(records, { services: [], search: "southeast" })).toHaveLength(2);
+    expect(filterRecords(records, { services: [], search: "ap southeast" })).toHaveLength(2);
+    expect(filterRecords(records, { services: [], search: "payments_api" })).toHaveLength(1);
   });
 
   it("combines all filters", () => {
