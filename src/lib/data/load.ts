@@ -28,7 +28,9 @@ const cache = new Map<string, CacheEntry>();
 export function resolveDataFile(): string {
   const configured = process.env.DATA_FILE?.trim();
   const file = configured || DEFAULT_DATA_FILE;
-  return path.isAbsolute(file) ? file : path.join(process.cwd(), file);
+  // The data folder is shipped by outputFileTracingIncludes in next.config.ts,
+  // so tell the bundler not to trace the whole project from this dynamic path.
+  return path.isAbsolute(file) ? file : path.join(/* turbopackIgnore: true */ process.cwd(), file);
 }
 
 export function clearUsageDataCache(): void {

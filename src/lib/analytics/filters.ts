@@ -80,7 +80,9 @@ export function parseUsageQuery(
 /** Applies a query to records. Records are already sorted, so order is kept. */
 export function filterRecords(records: UsageRecord[], query: UsageQuery): UsageRecord[] {
   const services = query.services.length > 0 ? new Set(query.services) : null;
-  const needle = query.search?.toLowerCase();
+  // Normalise the search the same way as service names, so "us east" finds
+  // us-east-1 and "media resize" finds media-resize.
+  const needle = query.search ? normalizeServiceName(query.search) : undefined;
   const { from, to } = query;
 
   return records.filter(
