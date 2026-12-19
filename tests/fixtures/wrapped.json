@@ -1,0 +1,7 @@
+{
+  "generatedAt": "2026-10-03T06:00:00Z",
+  "data": [
+    {"date":"2026-10-01","service":"auth-api","region":"ap-south-1","requests":1000,"errors":5,"p95_ms":90,"cost_usd":4.2},
+    {"date":"2026-10-02","service":"auth-api","region":"ap-south-1","requests":1100,"errors":6,"p95_ms":95,"cost_usd":4.4}
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {"date":"2026-10-01","service":"checkout","region":"eu-west-1","requests":50000,"errors":100,"p95_ms":120,"cost_usd":40.5},
+  {"date":"2026-10-01","service":"Checkout ","region":"EU-WEST-1","requests":50000,"errors":100,"p95_ms":120,"cost_usd":40.5},
+  {"date":"2026/10/02","service":"checkout","region":"eu-west-1","requests":"51,200","errors":"90","p95_ms":118,"cost_usd":"$41.00"},
+  {"date":"2026-10-03T08:00:00Z","service":"checkout","region":"eu-west-1","requests":49000,"errors":60000,"p95_ms":null,"cost_usd":39.9},
+  {"date":"2026-10-04","service":"checkout","region":"eu-west-1","requests":52000,"errors":130,"p95_ms":-1,"cost_usd":-42},
+  {"date":"2026-02-30","service":"checkout","region":"eu-west-1","requests":1,"errors":0,"p95_ms":1,"cost_usd":1},
+  {"date":"2026-10-05","service":"","region":"eu-west-1","requests":1,"errors":0,"p95_ms":1,"cost_usd":1},
+  {"date":"2026-10-05","service":"checkout_api","region":null,"requests":true,"errors":"many","p95_ms":"fast","cost_usd":null},
+  null,
+  "not a row",
+  {"date":"2026-10-01","service":"inventory","region":"eu-west-1","requests":8000,"errors":12,"p95_ms":300,"cost_usd":9.5},
+  {"date":"2026-10-02","service":"inventory","region":"eu-west-1","requests":8100,"errors":14,"p95_ms":310,"cost_usd":9.6},
+  {"date":"2026-10-04","service":"inventory","region":"eu-west-1","requests":0,"errors":0,"p95_ms":0,"cost_usd":0},
+  {"date":"2026-10-05","service":"inventory","region":"us-east-1","requests":7900,"errors":9,"p95_ms":290,"cost_usd":9.4,"note":"failover"}
+]
