@@ -74,7 +74,7 @@ describe("GET /api/summary", () => {
 
 describe("GET /api/quality", () => {
   it("lists data issues with counts", async () => {
-    const res = await getQuality(req("/api/quality"));
+    const res = await getQuality();
     const body = await res.json();
     expect(body.stats).toEqual({ inputRows: 241, keptRows: 240, droppedRows: 1 });
     expect(body.issues.map((i: { kind: string }) => i.kind)).toEqual(
@@ -93,7 +93,7 @@ describe("API with an unreadable dataset", () => {
     expect(body.services).toEqual([]);
     expect(body.meta.issueCounts.error).toBe(1);
 
-    const quality = await (await getQuality(req("/api/quality"))).json();
+    const quality = await (await getQuality()).json();
     expect(quality.issues[0].message).toMatch(/not valid JSON/);
   });
 });
