@@ -38,11 +38,14 @@ export function FilterBar({ services, dataRange, query, onChange, onReset }: Fil
     if (searchText.trim() !== urlSearch) setSearchText(urlSearch);
   }
 
-  const activePreset = PRESETS.find((p) =>
-    p.days === null
-      ? from === dataRange.start && to === dataRange.end
-      : to === dataRange.end && from === maxDate(dataRange.start, addDays(dataRange.end, -(p.days - 1))),
-  )?.label;
+  // "All" wins when the data is shorter than a preset, so 7d isn't
+  // highlighted on a 5-day dataset.
+  const isAll = from === dataRange.start && to === dataRange.end;
+  const activePreset = isAll
+    ? "All"
+    : PRESETS.find(
+        (p) => p.days !== null && to === dataRange.end && from === addDays(dataRange.end, -(p.days - 1)),
+      )?.label;
 
   const isFiltered =
     query.services.length > 0 || Boolean(query.search) || from !== dataRange.start || to !== dataRange.end;
