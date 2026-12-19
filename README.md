@@ -49,18 +49,23 @@ DATA_FILE=path/to/other.json npm run dev
 
 ## What's on the page
 
-Top to bottom, in the order someone reads it:
+The page reads like a shift handover log: plain type, hairline rules instead of boxes, and one amber accent for the line being watched. Status is shown as a fixed-width mark plus a word (**■ Critical**, **▲ Watch**, **· Stable**), so it reads without colour as well.
 
-| Section | Decision it supports |
-| --- | --- |
-| **Needs attention** | Which service to look at first. Each card gives the reason in plain words ("p95 latency up 317%"), when it started, and a sparkline with the comparison window shaded. Click a card to chart that service. If nothing is wrong, it says so in one line. |
-| **Three headline numbers** | **Services needing attention** (critical + watch); **error rate** for the last 7 days vs the 7 before, which is the user-facing signal; **spend** over the selected range, plus its trend and cost per 1k requests. |
-| **Trend chart** | Daily p95, error rate, requests or cost for one service, with the comparison window shaded and a tooltip per day. Missing days show as ×, so a gap never looks like a drop. |
-| **Services table** | Every service with status, totals, change vs the previous window and a p95 sparkline. Sortable. Click a row to chart it. |
-| **Data quality** | Every correction the cleaning step made, filterable by severity. Nothing is fixed silently. |
-| **How this page decides** | The exact thresholds, so anyone can check an alert. |
+Top to bottom, in the order someone reads it. **Everything that shows data can be clicked:**
 
-**Filters:** service, date range (with 7d / 14d / All presets), and a search over service and region names. Filters are stored in the URL (for example `/?service=search&from=2026-10-20`), so a view can be bookmarked or shared. Invalid URL params are ignored one by one instead of breaking the page.
+| Section | Decision it supports | What clicking does |
+| --- | --- | --- |
+| **Needs attention** | Which service to look at first. One line per service that is getting worse, with the reason in plain words ("p95 latency up 317%"), when it started, and a sparkline. If nothing is wrong, it says so in one line. | Opens that service in the chart and day ledger |
+| **Need attention** figure | How many services are getting worse (critical + watch) | Lists only those services in the table |
+| **Error rate** figure | Error rate for the last 7 days vs the 7 before: the user-facing signal | Charts error rate and ranks services by it |
+| **Spend** figure | Total spend for the selected days, its daily trend, and cost per 1k requests | Charts cost and ranks services by spend |
+| **Chart** | Daily p95, error rate, requests or cost for one service. A dashed line shows the level in the previous window, an amber rule marks the day it started getting worse, and missing days show as × so a gap never looks like a drop. | Click a day to open it in the ledger. Click the region to filter to that region. |
+| **Day ledger** (next to the chart) | Every day for that service, newest first. Days the cleaning step corrected carry a †, and a selected day lists exactly what was changed. | Click a day to mark it on the chart |
+| **Services table** | Every service with status, totals, change vs the previous window and a p95 sparkline | Click a row to chart it, a region to filter by it, or a header to sort |
+| **Data quality** | Every correction the cleaning step made, filterable by kind. Nothing is fixed silently. | Click an issue to open that service on that day |
+| **How this page decides** | The exact thresholds, so anyone can check an alert | |
+
+**Filters and state in the URL:** the service, days (with 7d / 14d / All presets), search, and the view state (`focus`, `metric`, `sort`, `view=attention`, `day`) are all stored in the URL. Any view can be bookmarked or shared. For example, `/?focus=search&day=2026-10-27` opens search on Oct 27. Invalid params are ignored one by one instead of breaking the page.
 
 ---
 
@@ -138,7 +143,7 @@ curl "localhost:3000/api/quality"
 
 - **Next.js 16 (App Router) and React 19** for the API routes and the page, in one app.
 - **TypeScript** in strict mode with `noUncheckedIndexedAccess`.
-- **Plain CSS Modules** for styling.
+- **Plain CSS Modules** for styling, with IBM Plex Sans and IBM Plex Mono self-hosted through `next/font`.
 - **Vitest** for tests.
 - **Charts are hand-written SVG**, with no charting or UI library.
 
@@ -159,8 +164,8 @@ src/
     page.tsx                   server component: loads data, prerendered at build
     api/{usage,summary,quality}/route.ts
   components/
-    dashboard/                 page sections + useUrlQuery (filters ⇄ URL)
-    ui/                        StatusBadge, Sparkline
+    dashboard/                 page sections, DayLedger, useUrlQuery (all state ⇄ URL)
+    ui/                        StatusMark (status glyph), Sparkline
 scripts/validate-data.ts       CLI to inspect any dataset
 tests/                         unit + API tests, fixtures/ with messy and broken data
 ```
