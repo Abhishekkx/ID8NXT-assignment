@@ -1,0 +1,184 @@
+.ledger {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 0 16px 24px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 16px;
+  margin: 8px 0 12px;
+  font-size: 13px;
+}
+
+.facts dt {
+  font-family: var(--sans);
+  color: var(--text-3);
+}
+
+.facts dd {
+  margin: 0;
+  text-align: right;
+}
+
+.dim {
+  color: var(--text-3);
+  margin-left: 4px;
+}
+
+.notes {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  list-style: none;
+  font-size: 12px;
+  color: var(--text-2);
+  background: var(--accent-wash);
+  border-radius: var(--radius-sm);
+}
+
+.notes li + li {
+  margin-top: 4px;
+}
+
+.dagger {
+  margin: 0 4px;
+  font-family: var(--mono);
+  color: var(--accent-ink);
+}
+
+.notes .dagger {
+  margin-left: 0;
+}
+
+.scroll {
+  flex: 1 1 auto;
+  min-height: 200px;
+  max-height: 300px;
+  overflow-y: auto;
+  border-top: 1px solid var(--hairline);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 28px;
+  padding: 0 4px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hairline);
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--text-3);
+  text-align: right;
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table tbody tr {
+  height: 28px;
+  cursor: pointer;
+  transition: background-color 120ms var(--ease);
+}
+
+.table tbody tr:hover {
+  background: var(--raised);
+}
+
+.table td,
+.table tbody th {
+  padding: 0 4px;
+  border-bottom: 1px solid var(--hairline);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  text-align: left;
+  font-weight: 400;
+}
+
+/* Days inside the comparison window get a thin rule on the left. */
+.inWindow th {
+  box-shadow: inset 2px 0 0 var(--hairline-strong);
+}
+
+.table tbody tr.selected {
+  background: var(--raised);
+}
+
+.selected th {
+  box-shadow: inset 2px 0 0 var(--text);
+}
+
+.emptyRow td {
+  color: var(--text-3);
+}
+
+.dayButton {
+  padding: 0 0 0 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+}
+
+.foot {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.foot span,
+.foot {
+  align-items: center;
+}
+
+.windowKey {
+  display: inline-block;
+  width: 2px;
+  height: 12px;
+  margin-right: 8px;
+  background: var(--hairline-strong);
+  vertical-align: -1px;
+}
+
+@media (max-width: 1000px) {
+  .ledger {
+    padding-left: 0;
+    border-top: 1px solid var(--hairline);
+  }
+}

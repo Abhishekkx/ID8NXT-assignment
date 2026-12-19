@@ -1,0 +1,36 @@
+.mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.glyph {
+  display: inline-block;
+  width: 12px;
+  font-family: var(--mono);
+  text-align: center;
+}
+
+.critical {
+  color: var(--bad);
+  font-weight: 500;
+}
+
+.warning {
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+
+.healthy {
+  color: var(--text-3);
+}
+
+.healthy .glyph {
+  font-weight: 600;
+}
+
+.insufficient {
+  color: var(--text-3);
+}

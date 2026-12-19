@@ -11,10 +11,10 @@ interface SparklineProps {
 }
 
 const TONE: Record<NonNullable<SparklineProps["tone"]>, string> = {
-  critical: "var(--critical)",
-  warning: "var(--warning)",
-  healthy: "var(--text-subtle)",
-  insufficient: "var(--text-subtle)",
+  critical: "var(--bad)",
+  warning: "var(--accent)",
+  healthy: "var(--text-3)",
+  insufficient: "var(--text-3)",
 };
 
 /**
@@ -61,9 +61,9 @@ export const Sparkline = memo(function Sparkline({
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
       {shadeFrom !== null && (
-        <rect x={shadeFrom} y={0} width={width - shadeFrom} height={height} fill="var(--neutral-soft)" />
+        <rect x={shadeFrom} y={0} width={width - shadeFrom} height={height} fill="var(--raised)" />
       )}
-      <path d={d} fill="none" stroke={TONE[tone]} strokeWidth={1.5} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={d} fill="none" stroke={TONE[tone]} strokeWidth={tone === "healthy" || tone === "insufficient" ? 1 : 1.5} strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 });
