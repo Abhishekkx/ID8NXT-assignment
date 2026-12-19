@@ -59,6 +59,23 @@ describe("buildDashboard on the provided dataset", () => {
     expect(dash.overview.errorRate.current).toBeNull();
   });
 
+  it("does not report a spend drop just because cost values are missing", () => {
+    const rows = cleanUsageData(
+      Array.from({ length: 14 }, (_, i) => ({
+        date: `2026-10-${String(i + 1).padStart(2, "0")}`,
+        service: "checkout",
+        region: "eu-west-1",
+        requests: 1000,
+        errors: 1,
+        p95_ms: 100,
+        // Cost is unknown for most of the last week but steady where it is known.
+        cost_usd: i >= 7 && i < 12 ? null : 50,
+      })),
+    );
+    const dash = buildDashboard(rows.records, { services: [] }, rows.dateRange);
+    expect(dash.overview.spend.change).toBeCloseTo(0);
+  });
+
   it("handles a completely empty dataset", () => {
     const dash = buildDashboard([], { services: [] }, null);
     expect(dash.range).toBeNull();

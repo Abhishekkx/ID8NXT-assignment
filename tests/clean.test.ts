@@ -174,7 +174,9 @@ describe("cleanUsageData: numeric values", () => {
       rawRow({ requests: null, errors: null, p95_ms: null, cost_usd: null }),
     ]);
     expect(result.records).toHaveLength(0);
-    expect(kinds(result.issues)).toContain("invalid_row");
+    // Only the drop reason is reported, not a note for each field.
+    expect(kinds(result.issues)).toEqual(["invalid_row"]);
+    expect(result.issues[0]?.message).toMatch(/requests missing, errors missing, p95_ms missing, cost_usd missing/);
   });
 });
 

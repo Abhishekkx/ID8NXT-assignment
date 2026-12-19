@@ -91,9 +91,11 @@ export interface Overview {
     changePp: number | null;
   };
   spend: {
+    /** Total cost over the selected range. */
     total: number;
-    current: number | null;
-    previous: number | null;
+    /** Average daily cost summed across services, current and previous windows. */
+    currentDaily: number | null;
+    previousDaily: number | null;
     change: number | null;
   };
   windowDays: number;

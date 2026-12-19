@@ -89,6 +89,22 @@ function buildOverview(services: ServiceSummary[], daily: Dashboard["daily"], wi
   const totals = computeTotals(daily);
   const overall = windowDays >= 2 ? assessWindows(daily, windowDays) : null;
 
+  // Compare spend as average daily cost per service, using only services
+  // with cost data in both windows. Comparing raw window totals would show
+  // a fake drop whenever cost values are missing or excluded.
+  let spendCurrent = 0;
+  let spendPrevious = 0;
+  let spendComparable = false;
+  for (const s of services) {
+    const cur = s.trend.current?.dailyCostUsd;
+    const prev = s.trend.previous?.dailyCostUsd;
+    if (cur != null && prev != null) {
+      spendCurrent += cur;
+      spendPrevious += prev;
+      spendComparable = true;
+    }
+  }
+
   return {
     attention: {
       critical: services.filter((s) => s.trend.status === "critical").map((s) => s.service),
@@ -104,25 +120,22 @@ function buildOverview(services: ServiceSummary[], daily: Dashboard["daily"], wi
     },
     spend: {
       total: totals.costUsd,
-      current: overall?.current.costUsd ?? null,
-      previous: overall?.previous.costUsd ?? null,
-      change:
-        overall && overall.previous.costUsd && overall.current.costUsd !== null
-          ? overall.current.costUsd / overall.previous.costUsd - 1
-          : null,
+      currentDaily: spendComparable ? round2(spendCurrent) : null,
+      previousDaily: spendComparable ? round2(spendPrevious) : null,
+      change: spendComparable && spendPrevious > 0 ? spendCurrent / spendPrevious - 1 : null,
     },
     windowDays,
     totals,
   };
 }
 
-/** Error rate and total spend for the current and previous windows, all services combined. */
+/** Error rate for the current and previous windows, all services combined. */
 function assessWindows(daily: Dashboard["daily"], windowDays: number) {
   const current = computeTotals(daily.slice(-windowDays));
   const previous = computeTotals(daily.slice(-2 * windowDays, -windowDays));
-  const asWindow = (t: ReturnType<typeof computeTotals>) => ({
-    errorRate: t.errorRate,
-    costUsd: t.daysWithData > 0 ? t.costUsd : null,
-  });
-  return { current: asWindow(current), previous: asWindow(previous) };
+  return { current: { errorRate: current.errorRate }, previous: { errorRate: previous.errorRate } };
+}
+
+function round2(n: number): number {
+  return Math.round(n * 100) / 100;
 }
